@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "lang": "en",
+  "pages": [
+    {
+      "theme": "sea",
+      "text": "Dear June,\n\nA little confession.\nI saw the tram coming.\n\nThen you reached over to hold\nmy hat against the wind, and I\nwanted to miss it.\n\nI’m glad you stayed still, too.\n\nYours, May",
+      "photos": [
+        "@sea-photo"
+      ],
+      "accents": "June|May",
+      "roses": "I’m glad you stayed still, too.",
+      "size": 5.6
+    },
+    {
+      "theme": "box",
+      "text": "Dear Bean,\n\nOur first night here. No bed, no table,\njust one working light bulb.\n\nI went out for salt. When I came back,\nyou poked your head out of a box\nand gave me the smallest meow.\n\nOh. I was home.",
+      "photos": [
+        "@box-photo"
+      ],
+      "accents": "Bean|meow",
+      "roses": "I was home.",
+      "size": 5.6
+    },
+    {
+      "theme": "orange",
+      "text": "Grandma,\n\nYou used to pick every thread\nof pith off my oranges.\n\nToday I peeled one and put it\nin the palm of your hand.\n\nThis time you got to say it.\n“I’m not a little kid, you know.”",
+      "photos": [
+        "@orange-photo"
+      ],
+      "accents": "Grandma",
+      "roses": "I’m not a little kid, you know.",
+      "size": 5.6
+    }
+  ]
+}

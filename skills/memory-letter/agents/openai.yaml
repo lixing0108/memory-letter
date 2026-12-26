@@ -1,0 +1,4 @@
+interface:
+  display_name: "Memory Letter · 见字如面"
+  short_description: "Lay out scans, photos and text on patterned letter paper"
+  default_prompt: "Use $memory-letter to fit my letter or scans to illustrated stationery, keep the original words, and pair each front with a photo back."

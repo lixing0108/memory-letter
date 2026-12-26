@@ -1,0 +1,5 @@
+# Optional, for preparing scans and running the full local test suite.
+Pillow>=10
+pypdfium2>=4
+pypdf>=5
+playwright>=1.47

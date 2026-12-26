@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Memory Letter · 见字如面</title>
+<style>/*@STYLE@*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="43" height="36" viewBox="0 0 48 40" fill="none" aria-hidden="true"><g transform="rotate(-10 24 20)"><rect x="4" y="7" width="40" height="28" rx="3" stroke="currentColor" stroke-width="2" fill="#fffdf5"/><path d="M5 9L24 24 43 9 M5 33L19 20M43 33L29 20" stroke="currentColor" stroke-width="2"/><path d="M24 29L17 22C12 15 21 12 24 18C28 12 36 15 31 22Z" fill="#c85036"/></g></svg> Memory Letter</div>
+  <nav><button id="open" data-k="open"></button><button id="save" data-k="save"></button><button id="locale" lang="zh"></button></nav>
+</header>
+<main>
+  <section id="stage">
+    <div id="preview">
+      <button id="flip" aria-pressed="false">
+        <span class="paper"><canvas id="front" width="888" height="1260"></canvas><canvas id="back" width="888" height="1260"></canvas></span>
+      </button>
+    </div>
+    <div class="viewer"><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="turn"><span aria-hidden="true">↺</span> <span id="turnText"></span></button><button id="next" aria-label="Next">→</button></div>
+    <div id="warning" role="status"></div>
+  </section>
+  <section id="desk">
+    <div class="eyebrow"><span data-k="small"></span><span class="line"></span><span>A5 · 148 × 210 mm</span></div>
+    <h1><span data-k="title1"></span><br><em data-k="title2"></em></h1>
+    <div id="samples"></div>
+    <div class="quick"><span id="explain"></span><button class="textbtn" id="begin"></button></div>
+    <div id="editbar"><label for="message" data-k="message"></label><div><button id="split" data-k="split"></button><button id="new" data-k="new"></button><button id="remove" data-k="remove"></button></div></div>
+    <textarea id="message" spellcheck="false" aria-describedby="warning"></textarea>
+    <div class="assist">
+      <button id="autoLayout"><span aria-hidden="true">✧</span> <span data-k="autoLayout"></span></button>
+      <button id="scanMany" data-k="scanMany"></button>
+      <button id="trialScan" data-k="trialScan"></button>
+      <button id="undo" data-k="undo" hidden></button>
+    </div>
+    <div class="legend"><label><input type="checkbox" id="smart"><span data-k="smart"></span></label><span id="swatches"></span></div>
+    <div class="images">
+      <button id="photo"><span class="thumb"><img id="photoPreview" alt=""></span><span data-k="photo"></span><i>↗</i></button>
+      <button id="art"><span class="thumb"><img id="artPreview" alt=""></span><span data-k="art"></span><i>↗</i></button>
+    </div>
+    <button id="promptLink"><span aria-hidden="true">✧</span> <span data-k="promptLink"></span> ↗</button>
+    <details id="patternPanel">
+      <summary><span data-k="patHead"></span> <span id="patLabel"></span></summary>
+      <div class="more">
+        <label><span data-k="pattern"></span><select id="pattern">
+          <option value="auto" data-k="patAuto"></option><option value="sea" data-k="patSea"></option>
+          <option value="box" data-k="patBox"></option><option value="orange" data-k="patOrange"></option>
+          <option value="post" data-k="patPost"></option><option value="dots" data-k="patDots"></option>
+          <option value="rules" data-k="patRules"></option><option value="grid" data-k="patGrid"></option>
+          <option value="off" data-k="patOff"></option><option id="stampOption" value="custom" data-k="patCustom" hidden></option>
+        </select></label>
+        <div id="motifs"></div>
+        <div class="actions stampTools">
+          <button id="addStamp"><img alt="" id="stampImg" hidden><span data-k="addStamp"></span></button>
+          <button id="forgetStamp" data-k="forgetStamp" hidden></button>
+        </div>
+        <small data-k="stampHint"></small>
+        <label><span><span data-k="tint"></span> <output id="opVal" for="opacity"></output></span><input type="range" id="opacity" min="0" max="35"></label>
+        <label><span><span data-k="density"></span> <output id="denVal" for="density"></output></span><input type="range" id="density" min="60" max="150" step="5"></label>
+        <div class="actions"><button id="shuffle" data-k="shuffle"></button><button id="patAll" data-k="patAll"></button></div>
+      </div>
+    </details>
+    <details id="settings">
+      <summary data-k="settings"></summary>
+      <div class="more">
+        <label><span data-k="ink"></span><select id="font"><option value="script" data-k="script"></option><option value="classic" data-k="classic"></option><option value="modern" data-k="modern"></option></select></label>
+        <label><span data-k="scale"></span><input id="size" type="range" min="3.3" max="8.3" step=".1"></label>
+        <label><span data-k="accent"></span><input id="accents" autocomplete="off" placeholder="June | 六月"></label>
+        <label><span data-k="spot"></span><input id="roses" autocomplete="off" placeholder="I love you | 我爱你"></label>
+        <label><span data-k="layout"></span><select id="zone"><option value="sea" data-k="sea"></option><option value="box" data-k="box"></option><option value="orange" data-k="orange"></option><option value="full" data-k="full"></option></select></label>
+        <button class="textbtn" id="fitZone" data-k="findZone"></button>
+        <div class="actions"><button id="plain" data-k="plain"></button><button id="unphoto" data-k="unphoto"></button></div>
+      </div>
+    </details>
+    <details id="hand">
+      <summary data-k="hand"></summary>
+      <div class="more">
+        <small data-k="scanhelp"></small>
+        <div class="actions"><button id="scan" data-k="scan"></button><button id="unscan" data-k="unscan"></button></div>
+        <label><span data-k="mode"></span><select id="mode"><option id="guided" value="guided" data-k="guided"></option><option value="multiply" data-k="multiply"></option><option value="blue" data-k="blue"></option><option value="raw" data-k="raw"></option></select></label>
+        <label><span data-k="strength"></span><input id="strength" type="range" min="0" max="100" step="1"></label>
+        <button class="textbtn" id="compare" data-k="compare"></button>
+      </div>
+    </details>
+    <div class="download">
+      <select id="format" aria-label="Format"><option value="a5" data-k="a5"></option><option value="a4" data-k="a4"></option><option value="blank" data-k="blank"></option><option value="png" data-k="png"></option></select>
+      <button class="primary" id="export"><span id="exportLabel" data-k="export"></span> <b>↓</b></button>
+    </div>
+    <p class="note" id="printnote"></p>
+    <p class="foot" data-k="privacy"></p>
+    <button class="credit" id="notices" type="button">PDF.js · PP-OCRv5 · ONNX Runtime · Licenses</button>
+  </section>
+</main>
+<dialog id="promptDialog">
+  <div class="actions"><strong data-k="promptHead"></strong><button id="hidePrompt" data-k="close"></button></div>
+  <p data-k="promptIntro"></p>
+  <label for="paintStyle" data-k="medium"></label>
+  <select id="paintStyle"><option value="0" data-k="water"></option><option value="1" data-k="gouache"></option><option value="2" data-k="vintage"></option></select>
+  <textarea id="promptText" readonly aria-label="Prompt"></textarea>
+  <p data-k="promptHelp"></p>
+  <button id="copyPrompt" class="primary" data-k="copy"></button>
+</dialog>
+<dialog id="compareview">
+  <div class="actions"><strong data-k="proof"></strong><button id="close" data-k="close"></button></div>
+  <p data-k="proofnote"></p>
+  <div class="brushbar"><label for="brush" data-k="brush"></label><select id="brush">
+    <option value="" data-k="inspect"></option><option value="pet" data-k="pet"></option><option value="love" data-k="love"></option>
+    <option value="moment" data-k="moment"></option><option value="date" data-k="date"></option><option value="erase" data-k="eraser"></option>
+  </select><button id="resetMarks" data-k="resetMarks"></button></div>
+  <small data-k="brushHelp"></small>
+  <div class="twoup"><figure><figcaption data-k="before"></figcaption><img id="original" alt=""></figure><figure><figcaption data-k="after"></figcaption><canvas id="cleaned"></canvas></figure></div>
+</dialog>
+<dialog id="flowDialog" aria-labelledby="flowTitle">
+  <div class="actions"><strong id="flowTitle" data-k="autoLayout"></strong><button id="cancelFlow" data-k="cancel"></button></div>
+  <div id="flowOptions">
+    <label><span data-k="follow"></span><select id="follow"><option value="same" data-k="same"></option><option value="rotate" data-k="cycle"></option><option id="planned" value="planned" data-k="planned"></option></select></label>
+    <label><input id="colorFlow" type="checkbox"><span data-k="smart"></span></label>
+    <label id="findZone"><input id="autoZone" type="checkbox"><span data-k="findZone"></span></label>
+    <label class="scanOnly"><span data-k="strategy"></span><select id="strategy"><option value="auto" data-k="byInk"></option><option value="rows" data-k="byRow"></option><option value="whole" data-k="bySheet"></option></select></label>
+    <label class="scanOnly"><span data-k="sheets"></span><input id="targetSheets" type="number" min="1" max="200" step="1" placeholder="Auto"></label>
+    <label class="scanOnly"><input id="lighten" type="checkbox" checked><span data-k="fade"></span></label>
+    <label class="scanOnly"><input id="crop" type="checkbox" checked><span data-k="crop"></span></label>
+  </div>
+  <p id="flowStatus" aria-live="polite"></p><progress id="flowProgress" max="1" value="0" hidden></progress>
+  <div id="flowGrid" hidden>
+    <figure>
+      <figcaption><span id="srcTitle"></span><span class="pager"><button id="srcPrev">←</button><span id="srcPos"></span><button id="srcNext">→</button></span></figcaption>
+      <div class="proofpaper"><canvas id="srcView"></canvas><pre id="srcWords" hidden></pre></div>
+    </figure>
+    <figure>
+      <figcaption><span data-k="proposal"></span><span class="pager"><button id="dstPrev">←</button><span id="dstPos"></span><button id="dstNext">→</button></span></figcaption>
+      <div class="proofpaper"><canvas id="dstView" width="888" height="1260"></canvas></div>
+    </figure>
+  </div>
+  <div id="commitRow"><div><p id="flowNote"></p><p id="flowCaution"></p></div><button id="applyFlow" class="primary" data-k="applyFlow" disabled></button></div>
+</dialog>
+<input id="batch" type="file" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp" multiple hidden>
+<input id="stampFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<input id="pick" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<input id="read" type="file" accept=".json,application/json" hidden>
+<div id="toast" role="alert" hidden></div>
+<!--@LOCAL@-->
+<script type="application/json" id="artwork">@ASSETS@</script>
+<script type="application/json" id="project">null</script>
+<script>
+'use strict';
+/*@RENDER@*/
+/*@ENGINES@*/
+/*@DESIGN@*/
+/*@FLOW@*/
+/*@CONTROLS@*/
+/*@APP@*/
+</script></body></html>
